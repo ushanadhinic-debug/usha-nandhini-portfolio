@@ -1,3 +1,44 @@
+/* ===== Step 1: CSS Variables (Light Mode) ===== */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #1f2937;
+  --primary-color: #2563eb;
+  --card-bg: #f3f4f6;
+  --border-color: #e5e7eb;
+  --font-main: "Poppins", sans-serif;
+  --radius: 12px;
+}
+
+/* ===== Dark Mode Colors ===== */
+[data-theme="dark"] {
+  --bg-color: #0f172a;
+  --text-color: #e2e8f0;
+  --primary-color: #60a5fa;
+  --card-bg: #1e293b;
+  --border-color: #334155;
+}
+
+/* ===== Variables ah use panrom ===== */
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+  color: var(--primary-color);
+}
+
+section {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--radius);
+}
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 :root{--navy:#10243a;--navy-2:#183650;--blue:#2563eb;--cyan:#dff4f5;--text:#1e293b;--muted:#617184;--line:#dce4ec;--bg:#f5f7fa;--white:#fff;--focus:#f59e0b}
 *{box-sizing:border-box}
