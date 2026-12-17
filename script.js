@@ -27,3 +27,29 @@ if (form) {
     form.reset();
   });
 }
+/* ===== Dark / Light Mode Toggle ===== */
+const themeBtn = document.getElementById("theme-toggle");
+
+// Munnadi save panna theme irundha adhai apply pannu
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme) {
+  document.documentElement.setAttribute("data-theme", savedTheme);
+}
+
+function updateIcon() {
+  const current = document.documentElement.getAttribute("data-theme");
+  if (themeBtn) {
+    themeBtn.textContent = current === "dark" ? "☀️" : "🌙";
+  }
+}
+updateIcon();
+
+if (themeBtn) {
+  themeBtn.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    updateIcon();
+  });
+}
